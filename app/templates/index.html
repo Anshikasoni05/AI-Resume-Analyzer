@@ -138,6 +138,17 @@
 
             </div>
         {% endif %}
+        {% if detected_skills %}
+            <div class="result">
+                <h2>Skills Identified</h2>
+
+                <ul>
+                    {% for skill in detected_skills %}
+                       <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
 
     </main>
 

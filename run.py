@@ -1,3 +1,4 @@
+from app.services.skill_extractor import extract_skills
 from flask import Flask, render_template, request
 from app.services.resume_parser import extract_resume_text
 
@@ -21,7 +22,7 @@ def allowed_file(filename):
 
 @app.route("/", methods=["GET", "POST"])
 def home():
-
+    detected_skills = []
     extracted_text = None
     error = None
 
@@ -59,6 +60,8 @@ def home():
                                 "No readable text found. "
                                 "The PDF may be scanned or image-based."
                             )
+                        else:
+                            detected_skills = extract_skills(extracted_text)
 
                 except Exception:
                     error = (
@@ -69,6 +72,7 @@ def home():
     return render_template(
         "index.html",
         extracted_text=extracted_text,
+        detected_skills=detected_skills,
         error=error
     )
 
